@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department of Multimedia & Creative Technology | Daffodil International University</title>
+<meta name="description" content="B.Sc. in Multimedia & Creative Technology (MCT) — Bangladesh's premier creative-tech degree. 3D Animation, VFX, Game Development, AR/VR, Cinematography, UI/UX Design at DIU.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#0B0F19;
+    --elevated:#111827;
+    --border:#1F2937;
+    --cyan:#06B6D4;
+    --royal:#2563EB;
+    --violet:#8B5CF6;
+  }
+  html[data-theme="light"]{
+    --obsidian:#F9FAFB;
+    --elevated:#FFFFFF;
+    --border:#E5E7EB;
+    --text:#111827;
+  }
+  *{scroll-behavior:smooth;box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--obsidian);
+    color:#E5E7EB;
+    font-family:'Inter',system-ui,sans-serif;
+    overflow-x:hidden;
+  }
+  html[data-theme="light"] body{color:#111827;background:#F9FAFB;}
+  h1,h2,h3,h4,.display-font{font-family:'Space Grotesk',system-ui,sans-serif;}
+  .display-font{letter-spacing:-0.02em;}
+  /* Mesh hero background */
+  .mesh-wrap{position:fixed;inset:0;z-index:-1;background:var(--obsidian);overflow:hidden;}
+  html[data-theme="light"] .mesh-wrap{background:#F9FAFB;}
+  .mesh-blob{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:0.35;
+    animation:drift 24s infinite alternate ease-in-out;
+  }
+  .b1{width:600px;height:600px;background:var(--cyan);top:-150px;left:-150px;animation-delay:0s;}
+  .b2{width:500px;height:500px;background:var(--royal);bottom:-100px;right:-100px;animation-delay:6s;}
+  .b3{width:450px;height:450px;background:var(--violet);top:30%;left:45%;animation-delay:12s;}
+  @keyframes drift{
+    0%{transform:translate(0,0)scale(1);}
+    100%{transform:translate(120px,160px)scale(1.15);}
+  }
+  /* Glass card */
+  .glass{background:rgba(17,24,39,0.55);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.07);border-radius:16px;}
+  html[data-theme="light"] .glass{background:rgba(255,255,255,0.7);backdrop-filter:blur(20px);border:1px solid rgba(0,0,0,0.06);color:#111827;}
+  html[data-theme="light"] .glass-card{color:#111827;}
+  .glass-card{background:rgba(17,24,39,0.5);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.06);border-radius:18px;transition:all .4s ease;}
+  html[data-theme="light"] .glass-card{background:rgba(255,255,255,0.85);border:1px solid rgba(0,0,0,0.08);color:#111827;}
+  .glass-card:hover{border-color:rgba(6,182,212,0.45);transform:translateY(-6px);box-shadow:0 20px 40px -10px rgba(6,182,212,0.18);}
+  html[data-theme="light"] .glass-card:hover{border-color:rgba(6,182,212,0.55);box-shadow:0 20px 40px -10px rgba(6,182,212,0.12);}
+  .nav-glass{background:rgba(11,15,25,0.7);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,0.06);}
+  html[data-theme="light"] .nav-glass{background:rgba(249,250,251,0.85);border-bottom:1px solid rgba(0,0,0,0.08);color:#111827;}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--cyan),var(--royal));
+    color:#fff;border:none;border-radius:10px;padding:10px 24px;font-weight:600;
+    box-shadow:0 0 30px rgba(6,182,212,0.35);transition:all .3s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(6,182,212,0.55);filter:brightness(1.1);}
+  .btn-ghost{
+    background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.12);
+    border-radius:10px;padding:10px 24px;font-weight:600;transition:all .3s ease;
+  }
+  html[data-theme="light"] .btn-ghost{background:rgba(0,0,0,0.05);color:#111827;border:1px solid rgba(0,0,0,0.12);}
+  .btn-ghost:hover{background:var(--cyan);border-color:var(--cyan);color:#fff;}
+  /* Toggle */
+  .theme-toggle{position:relative;width:44px;height:24px;border-radius:9999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);cursor:pointer;}
+  html[data-theme="light"] .theme-toggle{background:rgba(0,0,0,0.08);border:1px solid rgba(0,0,0,0.1);}
+  .theme-toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s;}
+  html[data-theme="light"] .theme-toggle::after{transform:translateX(20px);}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:600;}
+  .badge-cyan{background:rgba(6,182,212,0.15);color:#67E8F9;border:1px solid rgba(6,182,212,0.25);}
+  .badge-royal{background:rgba(37,99,235,0.15);color:#93C5FD;border:1px solid rgba(37,99,235,0.25);}
+  .badge-violet{background:rgba(139,92,246,0.15);color:#C4B5FD;border:1px solid rgba(139,92,246,0.25);}
+  .tab-btn{padding:8px 16px;border-radius:8px;font-weight:600;color:#9CA3AF;transition:all .3s;cursor:pointer;border:1px solid transparent;background:transparent;}
+  html[data-theme="light"] .tab-btn{color:#6B7280;}
+  .tab-btn:hover{color:#fff;background:rgba(255,255,255,0.05);}
+  html[data-theme="light"] .tab-btn:hover{background:#F3F4F6;color:#111827;}
+  .tab-btn.active{color:#fff;background:linear-gradient(135deg,var(--cyan),var(--royal));border-color:transparent;}
+  html[data-theme="light"] .tab-btn.active{color:#fff;}
+  .reveal{opacity:0;transform:translateY(30px);transition:all .9s ease-out;}
+  .reveal.active{opacity:1;transform:translateY(0);}
+  .delay-1{transition-delay:100ms;}.delay-2{transition-delay:200ms;}.delay-3{transition-delay:300ms;}
+  /* Modal */
+  .modal-overlay{position:fixed;inset:0;z-index:60;background:rgba(2,6,23,0.7);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:all .35s;}
+  html[data-theme="light"] .modal-overlay{background:rgba(0,0,0,0.45);}
+  .modal-overlay.open{opacity:1;visibility:flex;}
+  .modal{background:var(--elevated);border:1px solid rgba(255,255,255,0.08);border-radius:20px;width:90%;max-width:720px;max-height:85vh;overflow-y:auto;transform:scale(.95) translateY(20px);transition:all .35s;}
+  html[data-theme="light"] .modal{background:#fff;color:#111827;}
+  .modal-overlay.open .modal{transform:scale(1) translateY(0);}
+  .modal-head{border-bottom:1px solid rgba(255,255,255,0.06);padding:24px 28px 12px;}
+  html[data-theme="light"] .modal-head{border-bottom:1px solid #E5E7EB;}
+  .modal-body{padding:20px 28px 28px;}
+  .close-btn{background:none;border:none;color:#9CA3AF;font-size:1.5rem;cursor:pointer;line-height:1;}
+  html[data-theme="light"] .close-btn{color:#6B7280;}
+  .close-btn:hover{color:#fff;}
+  html[data-theme="light"] .close-btn:hover{color:#111827;}
+  /* Range */
+  input[type=range]{accent-color:var(--cyan);}
+  .stat-item{text-align:center;}
+  .stat-value{font-family:'Space Grotesk';font-size:2rem;font-weight:800;color:#fff;}
+  html[data-theme="light"] .stat-value{color:#111827;}
+  .stat-label{font-size:0.75rem;color:#9CA3AF;}
+  html[data-theme="light"] .stat-label{color:#6B7280;}
+  .mobile-menu{position:fixed;inset:0;z-index:50;background:var(--elevated);transform:translateX(100%);transition:transform .35s;}
+  html[data-theme="light"] .mobile-menu{background:#fff;color:#111827;}
+  .mobile-menu.open{transform:translateX(0);}
+  .nav-link{color:#9CA3AF;}
+  html[data-theme="light"] .nav-link{color:#374151;}
+  .nav-link:hover,.nav-link.active{color:#fff;}
+  html[data-theme="light"] .nav-link:hover,.html[data-theme="light"] .nav-link.active{color:#111827;}
+  section{position:relative;z-index:10;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+  .skew-hero{clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%);}
+  .skew-section{clip-path:polygon(0 6%,100% 0,100% 94%,0 100%);}
+  .filter-pill{padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#9CA3AF;cursor:pointer;transition:all .3s;font-weight:500;}
+  html[data-theme="light"] .filter-pill{border:1px solid rgba(0,0,0,0.1);color:#6B7280;}
+  .filter-pill:hover,.filter-pill.active{background:linear-gradient(135deg,var(--cyan),var(--royal));color:#fff;border-color:transparent;}
+  .project-card{height:100%;overflow:hidden;position:relative;cursor:pointer;}
+  .project-img{height:220px;width:100%;object-fit:cover;transition:transform .5s;}
+  .project-card:hover .project-img{transform:scale(1.05);}
+  .tooltip{opacity:0;transition:opacity .2s;}
+  .project-card:hover .tooltip{opacity:1;}
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+
+<!-- Mesh hero background -->
+<div class="mesh-wrap">
+  <div class="mesh-blob b1"></div>
+  <div class="mesh-blob b2"></div>
+  <div class="mesh-blob b3"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav-glass sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="location.href='#hero'">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 8.088 9.246 9.145 7.83 10.227 6.225 11.314 5 12.787 5 14.295c0 2.868 2.143 4.137 4.5 4.559 2.357.421 4.019-.79 5.5-2.842M5 14.295v-1.94c0-.951.678-1.76 1.472-2.011 1.35-.43 2.473-1.395 3.303-2.682.497-.759.785-1.74.785-2.862 0-1.123-.288-2.035-.785-2.79-.83-.947-1.953-1.903-3.303-2.684A4.55 4.55 0 005 8.295zM15 9.878v3.206c0 1.122-.288 2.035.785 2.79.83.947 1.953 1.903 3.303 2.682.794.252 1.472 1.06 1.472 2.011v1.94c0 1.122.288 2.035.785 2.79.83.947 1.953 1.903 3.303 2.682.794.252 1.472 1.06 1.472 2.011v1.94c0-1.122-.288-2.035-.785-2.79-.83-.947-1.953-1.903-3.303-2.682-.794-.252-1.472-1.06-1.472-2.011v-1.94c0-1.122-.288-2.035-.785-2.79-.83-.947-1.953-1.903-3.303-2.682A4.55 4.55 0 0015 9.878z"/></svg>
+      </div>
+      <span class="display-font font-bold text-xl tracking-tight">DIU<span class="text-cyan-400">MCT</span></span>
+    </div>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#hero" class="nav-link text-sm font-medium hover:underline">Home</a>
+      <a href="#specializations" class="nav-link text-sm font-medium hover:underline">Specializations</a>
+      <a href="#showreel" class="nav-link text-sm font-medium hover:underline">Student Showreel</a>
+      <a href="#labs" class="nav-link text-sm font-medium hover:underline">Labs & Studios</a>
+      <a href="#faculty" class="nav-link text-sm font-medium hover:underline">Faculty</a>
+      <a href="#admissions" class="nav-link text-sm font-medium hover:underline">Admissions</a>
+      <a href="#notices" class="nav-link text-sm font-medium hover:underline">Notices</a>
+      <a href="#campus" class="nav-link text-sm font-medium hover:underline">Campus Life</a>
+      <a href="https://daffodilvarsity.edu.bd/studentportal" target="_blank" rel="noopener" class="text-xs font-bold bg-white/10 px-3 py-1.5 rounded-full border border-white/10 hover:bg-white/20 transition">Student Portal</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button class="theme-toggle" aria-label="Toggle theme" id="themeToggle" title="Light/Dark Mode"></button>
+      <button class="btn-primary hidden md:inline-block" onclick="openApplyModal()">Apply Now</button>
+      <button class="md:hidden" id="mobileMenuBtn" aria-label="Open menu">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu md:hidden p-6 space-y-8" id="mobileMenu">
+    <a href="#hero" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Home</a>
+    <a href="#specializations" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Specializations</a>
+    <a href="#showreel" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Student Showreel</a>
+    <a href="#labs" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Labs & Studios</a>
+    <a href="#faculty" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Faculty</a>
+    <a href="#admissions" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Admissions</a>
+    <a href="#notices" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Notices</a>
+    <a href="#campus" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition">Campus Life</a>
+    <a href="https://daffodilvarsity.edu.bd/studentportal" target="_blank" rel="noopener" class="nav-link block text-lg py-3 px-4 rounded-lg hover:bg-white/10 transition border border-white/10 inline-block w-fit">Student Portal</a>
+    <button class="w-full btn-primary text-center" onclick="openApplyModal(); document.getElementById('mobileMenu').classList.remove('open');">Apply Now</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-[120px] translate-x-1/2 translate-y-1/2"></div>
+  </div>
+  <div class="container relative mx-auto px-6">
+    <div class="max-w-3xl mx-auto text-center reveal delay-1">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-cyan-400 text-xs font-bold mb-6 uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        DIU Department of Multimedia &amp; Creative Technology
+      </div>
+      <h1 class="display-font text-5xl md:text-7xl font-bold leading-tight mb-6 text-white">
+        Where Art Meets Code<br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500">&amp; Imagination.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+        Daffodil International University's <span class="font-semibold text-white">B.Sc. in Multimedia &amp; Creative Technology (MCT)</span> — Bangladesh's premier creative-tech degree. Master 3D Animation, VFX, Game Development, AR/VR, Cinematography, and UI/UX Design in state-of-the-art Knowledge Tower studios.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#specializations" class="btn-primary px-8 py-4 text-lg flex items-center gap-2">
+          Explore Curriculum <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <button class="btn-ghost px-8 py-4 text-lg" onclick="openWaiverCalculator()">Calculate Waiver</button>
+      </div>
+    </div>
+
+    <!-- Key stats bar -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 border border-white/5 rounded-2xl p-6 bg-white/5 backdrop-blur-sm">
+      <div class="stat-item reveal delay-2">
+        <div class="stat-value">147</div>
+        <div class="stat-label">Credits</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-value">4 Years</div>
+        <div class="stat-label">(12 Semesters)</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-value">6+</div>
+        <div class="stat-label">Studio Labs</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Merit Waiver</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scroll indicator -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gray-500 text-sm font-medium">Scroll to explore</div>
+
+<script>
+// Theme toggle
+(function(){
+  const btn = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const saved = localStorage.getItem('diu-theme');
+  if(saved === 'light'){ html.setAttribute('data-theme','light'); }
+  btn.addEventListener('click',()=>{
+    const isLight = html.getAttribute('data-theme') === 'light';
+    html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+    localStorage.setItem('diu-theme', isLight ? 'dark' : 'light');
+  });
+})();
+
+// Mobile menu toggle
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+// Scroll reveal observer
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('active'); observer.unobserve(entry.target); }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Smooth scroll anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',(e)=>{
+    const id=a.getAttribute('href');
+    if(id && id.startsWith('#') && document.querySelector(id)){
+      e.preventDefault();
+      document.querySelector(id).scrollIntoView({behavior:'smooth'});
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  });
+});
+</script>
+
+<!-- ============ SPECIALIZATION TABS ============ -->
+<section id="specializations" class="py-24 bg-white/5">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="display-font text-4xl md:text-5xl font-bold mb-3 text-white">Core Specialization Tracks</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">Choose your creative path. Each track blends industry-standard tools with hands-on studio practice.</p>
+    </div>
+
+    <!-- Tab navigation -->
+    <div class="flex flex-wrap justify-center gap-2 mb-12 reveal delay-1">
+      <button class="tab-btn active" onclick="switchTrack(this,'animation')" data-track="animation">3D Animation &amp; Modeling</button>
+      <button class="tab-btn" onclick="switchTrack(this,'vfx')" data-track="vfx">VFX &amp; Digital Cinematography</button>
+      <button class="tab-btn" onclick="switchTrack(this,'game')" data-track="game">Game Design &amp; AR/VR</button>
+      <button class="tab-btn" onclick="switchTrack(this,'uiux')" data-track="uiux">UI/UX &amp; Interactive Media</button>
+    </div>
+
+    <!-- Tab panels -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="tracksContainer">
+      <!-- 3D Animation & Modeling -->
+      <div class="track-panel active" id="panel-animation" data-track="animation">
+        <div class="glass-card p-8 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+            <svg class="w-16 h-16 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12c0-4.971-4.029-9-9-9s-9 4.029-9 9 4.029 9 9 9 9-4.029 9-9z"/><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3 space-y-6">
+              <div class="bg-gradient-to-br from-cyan-500/20 to-blue-500/10 p-4 rounded-xl border border-cyan-500/20">
+                <h3 class="text-lg font-bold text-white mb-1">3D Animation &amp; Modeling</h3>
+                <p class="text-sm text-cyan-100">Character &amp; environment design, rigging, rendering</p>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-cyan-400 mb-2 uppercase tracking-wider">Sample Courses</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• 3D Modeling &amp; Texturing (Maya, 3ds Max)</li>
+                  <li>Character Rigging &amp; Animation</li>
+                  <li>Arnold Renderer &amp; Lighting</li>
+                  <li>Environment &amp; Prop Design</li>
+                  <li>Digital Sculpting (ZBrush)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lg:w-2/3 space-y-6">
+              <div>
+                <h4 class="text-sm font-semibold text-cyan-400 mb-2 uppercase tracking-wider">Industry Tools Taught</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Autodesk Maya</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">3ds Max</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Arnold</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">ZBrush</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Blender</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Substance Painter</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-cyan-400 mb-2 uppercase tracking-wider">Career Pathways</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• 3D Character Artist</li>
+                  <li>Environment Modeler</li>
+                  <li>Rigging &amp; Animation TD</li>
+                  <li>Lighting &amp; Render Artist</li>
+                  <li>VFX Generalist</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- VFX & Digital Cinematography -->
+      <div class="track-panel hidden" id="panel-vfx" data-track="vfx">
+        <div class="glass-card p-8 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+            <svg class="w-16 h-16 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21a4 4 0 01-4-4V5a4 4 0 014-4h4a4 4 0 014 4v12a4 4 0 01-4 4z"/><path d="M12 18v-6m0 0L9 9m3 3l3-3M6 15l3 3"/></svg>
+          </div>
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3 space-y-6">
+              <div class="bg-gradient-to-br from-blue-500/20 to-indigo-500/10 p-4 rounded-xl border border-blue-500/20">
+                <h3 class="text-lg font-bold text-white mb-1">VFX &amp; Digital Cinematography</h3>
+                <p class="text-sm text-blue-100">Compositing, motion graphics, film production, video editing</p>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-blue-400 mb-2 uppercase tracking-wider">Sample Courses</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• Visual Effects Compositing</li>
+                  <li>Motion Graphics &amp; After Effects</li>
+                  <li>Digital Cinematography</li>
+                  <li>Video Editing &amp; Color Grading</li>
+                  <li>Green Screen &amp; Rotoscoping</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lg:w-2/3 space-y-6">
+              <div>
+                <h4 class="text-sm font-semibold text-blue-400 mb-2 uppercase tracking-wider">Industry Tools Taught</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-royal px-3 py-1 text-xs">Adobe After Effects</span>
+                  <span class="badge badge-royal px-3 py-1 text-xs">Nuke</span>
+                  <span class="badge badge-royal px-3 py-1 text-xs">DaVinci Resolve</span>
+                  <span class="badge badge-royal px-3 py-1 text-xs">Premiere Pro</span>
+                  <span class="badge badge-royal px-3 py-1 text-xs">Houdini</span>
+                  <span class="badge badge-royal px-3 py-1 text-xs">Cinema 4D</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-blue-400 mb-2 uppercase tracking-wider">Career Pathways</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• VFX Compositor</li>
+                  <li>Motion Graphics Designer</li>
+                  <li>Cinematographer</li>
+                  <li>Video Editor</li>
+                  <li>Colorist</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Game Design & AR/VR -->
+      <div class="track-panel hidden" id="panel-game" data-track="game">
+        <div class="glass-card p-8 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+            <svg class="w-16 h-16 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3 space-y-6">
+              <div class="bg-gradient-to-br from-violet-500/20 to-purple-500/10 p-4 rounded-xl border border-violet-500/20">
+                <h3 class="text-lg font-bold text-white mb-1">Game Design &amp; AR/VR</h3>
+                <p class="text-sm text-violet-100">Unity, Unreal Engine, interactive worlds, spatial computing</p>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-violet-400 mb-2 uppercase tracking-wider">Sample Courses</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• Game Development (Unity &amp; Unreal)</li>
+                  <li>AR/VR &amp; Spatial Computing</li>
+                  <li>Interactive World Building</li>
+                  <li>Game Design Fundamentals</li>
+                  <li>C# / C++ Scripting for Games</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lg:w-2/3 space-y-6">
+              <div>
+                <h4 class="text-sm font-semibold text-violet-400 mb-2 uppercase tracking-wider">Industry Tools Taught</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-violet px-3 py-1 text-xs">Unity</span>
+                  <span class="badge badge-violet px-3 py-1 text-xs">Unreal Engine</span>
+                  <span class="badge badge-violet px-3 py-1 text-xs">Blender</span>
+                  <span class="badge badge-violet px-3 py-1 text-xs">Oculus SDK</span>
+                  <span class="badge badge-violet px-3 py-1 text-xs">ARKit / ARCore</span>
+                  <span class="badge badge-violet px-3 py-1 text-xs">Maya</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-violet-400 mb-2 uppercase tracking-wider">Career Pathways</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• Game Developer</li>
+                  <li>AR/VR Developer</li>
+                  <li>Level Designer</li>
+                  <li>Technical Artist</li>
+                  <li>Gameplay Programmer</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- UI/UX & Interactive Media -->
+      <div class="track-panel hidden" id="panel-uiux" data-track="uiux">
+        <div class="glass-card p-8 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+            <svg class="w-16 h-16 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+          </div>
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3 space-y-6">
+              <div class="bg-gradient-to-br from-cyan-400/20 to-cyan-500/10 p-4 rounded-xl border border-cyan-400/20">
+                <h3 class="text-lg font-bold text-white mb-1">UI/UX &amp; Interactive Media</h3>
+                <p class="text-sm text-cyan-100">Figma, user research, wireframing, web/mobile product design</p>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-cyan-400 mb-2 uppercase tracking-wider">Sample Courses</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• User Research &amp; UX Strategy</li>
+                  <li>UI Design &amp; Prototyping (Figma)</li>
+                  <li>Wireframing &amp; Information Architecture</li>
+                  <li>Web &amp; Mobile Product Design</li>
+                  <li>Interaction Design &amp; Usability</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lg:w-2/3 space-y-6">
+              <div>
+                <h4 class="text-sm font-semibold text-cyan-400 mb-2 uppercase tracking-wider">Industry Tools Taught</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Figma</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Adobe XD</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Sketch</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">InVision</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">Miro</span>
+                  <span class="badge badge-cyan px-3 py-1 text-xs">HTML/CSS</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-cyan-400 mb-2 uppercase tracking-wider">Career Pathways</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                  <li>• UX/UI Designer</li>
+                  <li>Product Designer</li>
+                  <li>Interaction Designer</li>
+                  <li>UX Researcher</li>
+                  <li>Design System Specialist</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDENT SHOWREEL ============ -->
+<section id="showreel" class="py-24">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal gap-6">
+      <div>
+        <h2 class="display-font text-4xl md:text-5xl font-bold mb-3 text-white">Student Showreel &amp; Portfolio</h2>
+        <p class="text-gray-400">Curated student projects from MCT studios across Knowledge Tower.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="galleryFilters">
+        <button class="filter-pill active" onclick="filterGallery(this,'all')">All</button>
+        <button class="filter-pill" onclick="filterGallery(this,'3dvfx')">3D &amp; VFX</button>
+        <button class="filter-pill" onclick="filterGallery(this,'game')">Game &amp; AR/VR</button>
+        <button class="filter-pill" onclick="filterGallery(this,'uiux')">UI/UX</button>
+        <button class="filter-pill" onclick="filterGallery(this,'film')">Film &amp; Motion</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal flex flex-col">
+    <div class="modal-head flex items-center justify-between">
+      <h3 id="modalTitle" class="text-xl font-bold text-white">Project Title</h3>
+      <button class="close-btn" onclick="closeProjectModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="text-sm text-gray-400 mb-3 uppercase tracking-wider font-semibold" id="modalCategory">Category</p>
+      <p class="text-lg font-semibold text-white mb-4" id="modalDesc"></p>
+      <div class="space-y-3 text-sm text-gray-300 mb-6">
+        <p><span class="font-semibold text-white">Creator:</span> <span id="modalCreator"></span></p>
+        <p><span class="font-semibold text-white">Batch:</span> <span id="modalBatch"></span></p>
+        <p><span class="font-semibold text-white">Tools:</span> <span id="modalTools"></span></p>
+      </div>
+      <h4 class="text-sm font-semibold text-white mb-2">Concept Breakdown</h4>
+      <p id="modalConcept" class="text-gray-300 text-sm leading-relaxed"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LABS & STUDIOS ============ -->
+<section id="labs" class="py-24 bg-white/5 skew-section">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="display-font text-4xl md:text-5xl font-bold mb-3 text-white">Specialized Labs &amp; Studio Infrastructure</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">Knowledge Tower AB-04 — purpose-built creative studios for MCT students.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="labsGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<script>
+// Specialization track switching
+function switchTrack(btn, track){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.track-panel').forEach(p=>{
+    p.classList.toggle('hidden', p.getAttribute('data-track') !== track);
+    p.classList.toggle('active', p.getAttribute('data-track') === track);
+  });
+}
+
+// Gallery data
+const projects = [
+  {title:"Neon Dhaka",category:"3dvfx",creator:"Ayesha Rahman",batch:"Batch 14",tools:"Maya, Arnold, Substance Painter",concept":"A cyberpunk reimagining of Dhaka's streets at night, blending local architecture with futuristic neon signage and volumetric lighting. Rendered in Arnold with custom AOVs for compositing.",img:"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80"},
+  {title:"Rift Runner",category:"game",creator:"Farhan Hossain",batch:"Batch 13",tools:"Unity, C#, Blender, Oculus SDK",concept":"A VR parkour experience where players navigate floating islands using grapple mechanics. Built for Oculus Quest with spatial audio and haptic feedback.",img:"https://images.unsplash.com/photo-1626084771487-6368109c0574?w=600&q=80"},
+  {title:"EcoTrack App",category:"uiux",creator:"Nusrat Jahan",batch:"Batch 15",tools:"Figma, Miro, HTML/CSS",concept":"A mobile-first sustainability app helping users track carbon footprint. Includes onboarding, dashboard, and community challenges. Prototyped and usability-tested in Figma.",img:"https://images.unsplash.com/photo-1582939847190-48e1f3331b6b?w=600&q=80"},
+  {title:"Dust & Light",category:"film",creator:"Imran Chowdhury",batch:"Batch 12",tools:"Premiere Pro, After Effects, DaVinci Resolve",concept":"A short documentary on traditional brick kiln workers of Savar. Shot on Blackmagic, color-graded in DaVinci Resolve with motion graphics titles in After Effects.",img:"https://images.unsplash.com/photo-1530442047701-c423d5cd4764?w=600&q=80"},
+  {title:"Cyber Samurai",category":"3dvfx",creator:"Rakibul Islam",batch:"Batch 14",tools:"ZBrush, Maya, Substance Painter",concept":"Stylized 3D character blend of Bangladeshi heritage and cyberpunk aesthetics. High-poly sculpt retopologized for real-time with PBR textures.",img:"https://images.unsplash.com/photo-1593642532400-22887f2d523f?w=600&q=80"},
+  {title:"Neon Grid",category":"uiux",creator:"Tasnim Ahmed",batch:"Batch 15",tools:"Figma, Adobe XD",concept":"A music streaming UI concept with dark-mode first design, fluid micro-interactions, and personalized discovery feeds.",img:"https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&q=80"},
+  {title:"Void Drift",category:"game",creator:"Sabbir Hossain",batch:"Batch 13",tools:"Unreal Engine 5, Blender, C++",concept":"A zero-gravity space exploration demo built in UE5 using Nanite and Lumen. Players pilot a derelict ship through an asteroid field.",img:"https://images.unsplash.com/photo-1634742452860-a695012e7c72?w=600&q=80"},
+  {title:"City Pulse",category:"film",creator:"Meher Afroz",batch:"Batch 12",tools:"After Effects, Cinema 4D",concept":"A motion-graphics piece visualizing Dhaka's traffic and public transport rhythms using kinetic typography and abstract city data.",img:"https://images.unsplash.com/photo-1529213722881-4b0232f4e9c5?w=600&q=80"},
+];
+
+const labs = [
+  {name:"3D Animation Lab",room:"Room 1018, Knowledge Tower AB-04",tools:"Autodesk Maya, 3ds Max, Arnold, ZBrush",desc:"High-end workstations for 3D modeling, character rigging, animation, and photorealistic rendering used across the animation track.",img:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80"},
+  {name:"Game &amp; AR/VR Development Lab",room:"Room 1015, Knowledge Tower AB-04",tools:"Unity, Unreal Engine 5, Oculus, ARKit",desc:"Dedicated game dev stations with VR headsets and motion capture for building interactive worlds and spatial computing experiences.",img:"https://images.unsplash.com/photo-1606148147320-28e92ab99c21?w=600&q=80"},
+  {name:"Visual Arts &amp; Communication Lab",room:"Room 1019, Knowledge Tower AB-04",tools:"Figma, Adobe Creative Cloud, Wacom",desc:"Studio space for UI/UX design, digital illustration, branding, and visual communication projects with pen-tablet stations.",img:"https://images.unsplash.com/photo-1586710698189-12f7b492aeb9?w=600&q=80"},
+  {name:"Professional Development Lab",room:"Room 1020, Knowledge Tower AB-04",tools:"Portfolio review, Interview prep, Career labs",desc:"Career-readiness studio where students build showreels, practice interviews, and prepare for industry placement and internships.",img:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80"},
+  {name:"Film Studio &amp; Media Lab",room:"Knowledge Tower AB-04",tools:"Blackmagic Cameras, Lighting rig, Green screen",desc:"Full media production setup with cameras, lighting grids, and green-screen for cinematography, VFX, and film coursework.",img:"https://images.unsplash.com/photo-1485945108767-a790863240f2?w=600&q=80"},
+  {name:"Innovation Lab (Bonomaya)",room:"Daffodil Smart City Campus",tools:"3D Printing, IoT, Prototyping",desc:"Cross-disciplinary innovation space at Daffodil Smart City for rapid prototyping, interactive installations, and creative tech research.",img:"https://images.unsplash.com/photo-1535230777277-52be03cb92e8?w=600&q=80"},
+];
+
+function renderGallery(filter){
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+  projects.filter(p=>filter==='all' || p.category===filter).forEach((p,i)=>{
+    const card = document.createElement('article');
+    card.className = 'glass-card p-4 project-card reveal';
+    card.style.transitionDelay = (i*60)+'ms';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.title}" class="project-img rounded-lg mb-4 shadow-lg" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80'">
+      <div class="space-y-2">
+        <div class="flex justify-between items-start">
+          <h3 class="text-lg font-bold text-white">${p.title}</h3>
+          <span class="badge badge-royal text-xs px-2 py-1">${p.category.toUpperCase()}</span>
+        </div>
+        <p class="text-xs text-gray-400 line-clamp-2">${p.creator} &bull; ${p.batch}</p>
+      </div>
+    `;
+    card.onclick = ()=>openProjectModal(p);
+    grid.appendChild(card);
+  });
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+
+function filterGallery(btn, filter){
+  document.querySelectorAll('.filter-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(filter);
+}
+
+function openProjectModal(p){
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalCategory').textContent = p.category.toUpperCase();
+  document.getElementById('modalDesc').textContent = p.title;
+  document.getElementById('modalCreator').textContent = p.creator;
+  document.getElementById('modalBatch').textContent = p.batch;
+  document.getElementById('modalTools').textContent = p.tools;
+  document.getElementById('modalConcept').textContent = p.concept;
+  document.getElementById('projectModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal(){
+  document.getElementById('projectModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal on backdrop click
+document.getElementById('projectModal').addEventListener('click',(e)=>{
+  if(e.target === e.currentTarget) closeProjectModal();
+});
+
+// Labs render
+function renderLabs(){
+  const grid = document.getElementById('labsGrid');
+  labs.forEach((l,i)=>{
+    const card = document.createElement('article');
+    card.className = 'glass-card p-6 group reveal';
+    card.style.transitionDelay = (i*80)+'ms';
+    card.innerHTML = `
+      <div class="h-32 rounded-xl mb-4 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden relative">
+        <img src="${l.img}" alt="${l.name}" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500 scale-105 group-hover:scale-110" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\"w-full h-full flex items-center justify-center text-gray-500 text-sm\"><svg class=\"w-6 h-6 mb-1 mx-auto\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\"/></svg><span>Lab studio</span></div>'">
+      </div>
+      <h3 class="text-lg font-bold text-white mb-1">${l.name}</h3>
+      <p class="text-xs text-cyan-400 font-semibold mb-2">${l.room}</p>
+      <p class="text-sm text-gray-400 mb-4 line-clamp-2">${l.desc}</p>
+      <div class="flex flex-wrap gap-1">
+        ${l.tools.split(',').map(t=>`<span class="text-[10px] px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-400">${t.trim()}</span>`).join('')}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+
+renderGallery('all');
+renderLabs();
+</script>
+
+<!-- ============ FACULTY ============ -->
+<section id="faculty" class="py-24">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="display-font text-4xl md:text-5xl font-bold mb-3 text-white">Academic &amp; Industry Mentors</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">Learn from scholars and pioneers who built Bangladesh's animation and media industries.</p>
+    </div>
+
+    <div class="flex justify-center gap-3 mb-12 reveal delay-1">
+      <button class="filter-pill active" onclick="filterFaculty(this,'all')">All</button>
+      <button class="filter-pill" onclick="filterFaculty(this,'academic')">Academic Leaders</button>
+      <button class="filter-pill" onclick="filterFaculty(this,'industry')">Industry Pioneers</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="facultyGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMISSIONS & WAIVER CALCULATOR ============ -->
+<section id="admissions" class="py-24 bg-white/5 skew-section">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div class="reveal">
+        <h2 class="display-font text-4xl md:text-5xl font-bold mb-4 text-white">Admissions, Tuition &amp; Waiver</h2>
+        <div class="space-y-6">
+          <div class="glass-card p-6">
+            <h3 class="text-lg font-bold text-white mb-2">B.Sc. in Multimedia &amp; Creative Technology</h3>
+            <p class="text-sm text-gray-400 mb-3">Total Tuition: <span class="text-white font-semibold">BDT 795,500</span> (4 Years / 12 Semesters / 147 Credits)</p>
+            <h4 class="text-sm font-semibold text-cyan-400 mb-2 uppercase tracking-wider">Eligibility</h4>
+            <ul class="text-sm text-gray-300 space-y-1 list-disc pl-5">
+              <li>Minimum GPA 2.5 in both SSC &amp; HSC, or 4-year Diploma from any background</li>
+              <li>Minimum grade 'C' in English</li>
+              <li>Open to all backgrounds (Science, Arts, Commerce)</li>
+            </ul>
+          </div>
+          <div class="glass-card p-6">
+            <h3 class="text-lg font-bold text-white mb-2">What You'll Master</h3>
+            <ul class="text-sm text-gray-300 space-y-2 list-disc pl-5">
+              <li>3D Animation &amp; Modeling</li>
+              <li>VFX &amp; Digital Cinematography</li>
+              <li>Game Design &amp; AR/VR</li>
+              <li>UI/UX &amp; Interactive Media</li>
+              <li>Motion Graphics &amp; Film Production</li>
+            </ul>
+          </div>
+        </div>
+        <button class="mt-8 btn-primary px-8 py-3" onclick="document.getElementById('waiverCalc').scrollIntoView({behavior:'smooth'})">Open Waiver Calculator</button>
+      </div>
+
+      <!-- Waiver Calculator -->
+      <div class="glass-card p-8 lg:p-10 reveal delay-2" id="waiverCalc">
+        <h3 class="display-font text-2xl font-bold text-white mb-6">Tuition &amp; Waiver Calculator</h3>
+        <p class="text-sm text-gray-400 mb-6">Select your SSC &amp; HSC GPA results to estimate your merit waiver.</p>
+        <div class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">SSC Result</label>
+            <select id="sscGpa" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
+              <option value="5.00">Golden GPA 5.00 (SSC)</option>
+              <option value="4.80">GPA 4.80–4.99 (SSC)</option>
+              <option value="4.50">GPA 4.50–4.79 (SSC)</option>
+              <option value="4.00">GPA 4.00–4.49 (SSC)</option>
+              <option value="3.50">GPA 3.50–3.99 (SSC)</option>
+              <option value="2.50">GPA 2.50–3.49 (SSC)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">HSC Result</label>
+            <select id="hscGpa" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition">
+              <option value="5.00">Golden GPA 5.00 (HSC)</option>
+              <option value="4.80">GPA 4.80–4.99 (HSC)</option>
+              <option value="4.50">GPA 4.50–4.79 (HSC)</option>
+              <option value="4.00">GPA 4.00–4.49 (HSC)</option>
+              <option value="3.50">GPA 3.50–3.99 (HSC)</option>
+              <option value="2.50">GPA 2.50–3.49 (HSC)</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-sm font-medium text-gray-300">Waiver Percentage</span>
+            <span class="text-3xl font-bold text-white font-display" id="waiverPct">0%</span>
+          </div>
+          <div class="w-full bg-gray-700/50 rounded-full h-2 mb-6 overflow-hidden">
+            <div id="waiverBar" class="bg-gradient-to-r from-cyan-500 to-blue-600 h-full rounded-full" style="width:0%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-3 rounded-lg bg-white/5 border border-white/10">
+              <div class="text-xs text-gray-400 uppercase">Waived Amount</div>
+              <div class="text-lg font-bold text-cyan-400" id="waivedAmt">BDT 0</div>
+            </div>
+            <div class="p-3 rounded-lg bg-white/5 border border-white/10">
+              <div class="text-xs text-gray-400 uppercase">Net Payable</div>
+              <div class="text-lg font-bold text-white" id="netAmt">BDT 795,500</div>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-gray-500 text-center">Estimates based on DIU merit-waiver policy. Final waiver confirmed at admission.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTICE BOARD ============ -->
+<section id="notices" class="py-24">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-12 reveal gap-6">
+      <div>
+        <h2 class="display-font text-4xl md:text-5xl font-bold mb-3 text-white">Live Academic Notice Board</h2>
+        <p class="text-gray-400">Recent notices, exam schedules, and events from the MCT department.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="noticeFilters">
+        <button class="filter-pill active" onclick="filterNotices(this,'all')">All</button>
+        <button class="filter-pill" onclick="filterNotices(this,'exams')">Exams &amp; Defense</button>
+        <button class="filter-pill" onclick="filterNotices(this,'events')">Events &amp; Hackathons</button>
+        <button class="filter-pill" onclick="filterNotices(this,'admissions')">Admissions</button>
+      </div>
+    </div>
+
+    <div class="relative mb-8 reveal delay-1">
+      <input type="text" id="noticeSearch" placeholder="Search notices…" class="w-full lg:w-80 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 pl-10">
+      <div class="absolute left-3 top-2.5"><svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+    </div>
+
+    <div class="space-y-4" id="noticesGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Notice detail modal -->
+<div class="modal-overlay" id="noticeModal">
+  <div class="modal flex flex-col">
+    <div class="modal-head flex items-center justify-between">
+      <h3 id="noticeTitle" class="text-xl font-bold text-white">Notice Title</h3>
+      <button class="close-btn" onclick="closeNoticeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-2" id="noticeDate"></p>
+      <div class="prose prose-invert text-gray-300 max-w-none" id="noticeContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CAMPUS LIFE ============ -->
+<section id="campus" class="py-24 bg-white/5">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="display-font text-4xl md:text-5xl font-bold mb-3 text-white">Campus Life at Daffodil Smart City</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">Birulia, Savar — a vibrant smart-city campus built for creators.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+      <div class="glass-card p-8 text-center">
+        <div class="w-14 h-14 rounded-xl bg-cyan-500/20 flex items-center justify-center mx-auto mb-6 text-cyan-400 text-2xl mb-4">🚌</div>
+        <h3 class="text-xl font-bold text-white mb-2">25+ AC Transport Buses</h3>
+        <p class="text-sm text-gray-400">Campus-wide shuttle service connecting Savar, Dhaka and surrounding areas.</p>
+      </div>
+      <div class="glass-card p-8 text-center">
+        <div class="w-14 h-14 rounded-xl bg-blue-500/20 flex items-center justify-center mx-auto mb-6 text-blue-400 text-2xl mb-4">🏠</div>
+        <h3 class="text-xl font-bold text-white mb-2">Residential Hostels</h3>
+        <p class="text-sm text-gray-400">Secure on-campus housing for male and female students with 24/7 security.</p>
+      </div>
+      <div class="glass-card p-8 text-center">
+        <div class="w-14 h-14 rounded-xl bg-violet-500/20 flex items-center justify-center mx-auto mb-6 text-violet-400 text-2xl mb-4">🎯</div>
+        <h3 class="text-xl font-bold text-white mb-2">60+ Clubs &amp; Societies</h3>
+        <p class="text-sm text-gray-400">Photography, gaming, film, design, coding, and cultural clubs for every interest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-white/10 bg-black/40 backdrop-blur-md pt-16 pb-10">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-12">
+      <div class="col-span-2 md:col-span-1">
+        <span class="display-font font-bold text-xl tracking-tight">DIU<span class="text-cyan-400">MCT</span></span>
+        <p class="mt-3 text-sm text-gray-400 max-w-xs">Department of Multimedia &amp; Creative Technology, Daffodil International University. Building Bangladesh's creative-tech future.</p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Department</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#specializations" class="hover:text-cyan-400 transition">Specializations</a></li>
+          <li><a href="#labs" class="hover:text-cyan-400 transition">Labs &amp; Studios</a></li>
+          <li><a href="#faculty" class="hover:text-cyan-400 transition">Faculty</a></li>
+          <li><a href="#admissions" class="hover:text-cyan-400 transition">Admissions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">DIU Resources</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="https://daffodilvarsity.edu.bd/studentportal" target="_blank" rel="noopener" class="hover:text-cyan-400 transition">Student Portal</a></li>
+          <li><a href="https://blc.daffodilvarsity.edu.bd" target="_blank" rel="noopener" class="hover:text-cyan-400 transition">Blended Learning Center (BLC)</a></li>
+          <li><a href="https://daffodilvarsity.edu.bd/library" target="_blank" rel="noopener" class="hover:text-cyan-400 transition">University Library</a></li>
+          <li><a href="https://daffodilvarsity.edu.bd" target="_blank" rel="noopener" class="hover:text-cyan-400 transition">DIU Homepage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Contact</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li>Knowledge Tower AB-04</li>
+          <li>Daffodil Smart City, Birulia, Savar</li>
+          <li>Dhaka, Bangladesh</li>
+          <li class="mt-2"><a href="mailto:mct@daffodilvarsity.edu.bd" class="text-cyan-400 hover:underline">mct@daffodilvarsity.edu.bd</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+      <p>© <span id="year"></span> Department of Multimedia &amp; Creative Technology, DIU. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-cyan-400 transition">Facebook</a>
+        <a href="#" class="hover:text-cyan-400 transition">YouTube</a>
+        <a href="#" class="hover:text-cyan-400 transition">Instagram</a>
+        <a href="#" class="hover:text-cyan-400 transition">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Apply Now Modal -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal flex flex-col max-w-md">
+    <div class="modal-head flex items-center justify-between">
+      <h3 class="text-xl font-bold text-white">Apply Now</h3>
+      <button class="close-btn" onclick="closeApplyModal()">&times;</button>
+    </div>
+    <div class="modal-body p-6">
+      <p class="text-sm text-gray-400 mb-6">Start your journey in Bangladesh's premier creative-tech degree. Redirecting to the official DIU admissions portal…</p>
+      <a href="https://daffodilvarsity.edu.bd/admission" target="_blank" rel="noopener" class="w-full btn-primary py-3 text-center">Go to Admissions Portal</a>
+      <p class="mt-4 text-xs text-center text-gray-500">Opens in a new tab. You can return here anytime.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Faculty data
+const faculty = [
+  {name:"Md. Salah Uddin",role:"Assistant Professor &amp; Head, Dept. of MCT",type:"academic",img:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80"},
+  {name:"Prof. Dr. Md. Kabirul Islam",role:"Professor &amp; Dean",type:"academic",img:"https://images.unsplash.com/photo-1507003211169-0a1272de8e99?w=400&q=80"},
+  {name:"Prof. Dr. Shaikh Muhammad Allayear",role:"Professor &amp; Proctor",type:"academic",img:"https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=80"},
+  {name:"Arif Ahmed",role:"Professor of Practice — Pioneer of Bangladesh Animation Industry",type:"industry",img:"https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80"},
+  {name:"Ahsan Habib",role:"Adjunct Faculty — Renowned Cartoonist &amp; Editor of Unmad",type:"industry",img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80"},
+  {name:"Maksudul Bari",role:"Adjunct Faculty — Acclaimed Bangladeshi Cinematographer",type:"industry",img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80"},
+  {name:"Kazi Asif Mustafa",role:"Industry Expert — CEO, Magic Lamp",type:"industry",img:"https://images.unsplash.com/photo-1560250093-0b8472c0d612?w=400&q=80"},
+];
+
+function renderFaculty(filter){
+  const grid = document.getElementById('facultyGrid');
+  grid.innerHTML = '';
+  faculty.filter(f=>filter==='all' || f.type===filter).forEach((f,i)=>{
+    const card = document.createElement('article');
+    card.className = 'glass-card p-6 reveal';
+    card.style.transitionDelay = (i*70)+'ms';
+    card.innerHTML = `
+      <div class="relative h-32 w-full rounded-xl mb-4 overflow-hidden bg-gray-800">
+        <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover opacity-70 hover:opacity-100 transition duration-500" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\"w-full h-full flex items-center justify-center text-gray-500 text-xs\"><svg class=\"w-6 h-6 mb-1 mx-auto\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z\"/></svg><span>Profile</span></div>'">
+      </div>
+      <h3 class="text-lg font-bold text-white mb-1">${f.name}</h3>
+      <p class="text-xs text-cyan-400 font-semibold mb-2">${f.role}</p>
+      <div class="h-px bg-white/5 my-3"></div>
+      <p class="text-sm text-gray-300 leading-relaxed">Leading MCT students in creative technology education and industry practice.</p>
+    `;
+    grid.appendChild(card);
+  });
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+
+function filterFaculty(btn, filter){
+  document.querySelectorAll('button[onclick^="filterFaculty"]').forEach(p=>{
+    const txt = p.textContent.trim().toLowerCase();
+    const isMatch = (filter==='all' && txt==='all') ||
+                    (filter==='academic' && txt==='academic leaders') ||
+                    (filter==='industry' && txt==='industry pioneers');
+    p.classList.toggle('active', isMatch);
+  });
+  renderFaculty(filter);
+}
+
+// Notices data
+const notices = [
+  {title:"Pre-Defense &amp; Final Defense Schedule — Spring 2026",date:"Dec 10, 2026",type:"exams",content:"<p>Final year students are requested to check the defense slot allocation posted on the department notice board. Pre-defense presentations begin Dec 15; final defenses run Dec 20–23 in Room 1018, Knowledge Tower AB-04.</p><p>All students must bring their project showreel on a USB drive and present to the external jury panel.</p>"},
+  {title:"Mid-Term Exam Routine — Fall 2026",date:"Nov 25, 2026",type:"exams",content:"<p>Mid-term examinations for all MCT courses will be held from Dec 5–12, 2026. Routine sheets are available at the department office and on the student portal.</p><p>Exam venues: Rooms 1015, 1019, and 1020, Knowledge Tower AB-04.</p>"},
+  {title:"Multimedia AI Hackathon 2026",date:"Nov 18, 2026",type:"events",content:"<p>Join the 48-hour Multimedia AI Hackathon on Dec 1–2 at the Innovation Lab (Bonomaya), Daffodil Smart City. Teams of 2–4 will build AI-powered creative tools. Cash prizes and incubation support for winning teams.</p><p>Register by Nov 28 via the department portal.</p>"},
+  {title:"Fall 2026 Admissions Open",date:"Oct 30, 2026",type:"admissions",content:"<p>Applications are now open for the B.Sc. in Multimedia &amp; Creative Technology program. Merit waivers up to 100% available for eligible candidates. Apply online through the DIU admissions portal.</p>"},
+  {title:"Guest Lecture: Arif Ahmed on Bangladesh Animation Industry",date:"Oct 20, 2026",type:"events",content:"<p>Professor of Practice Arif Ahmed will deliver a guest lecture on the evolution of Bangladesh's animation industry on Oct 25, 3:00 PM, Room 1019, Visual Arts &amp; Communication Lab.</p>"},
+  {title:"Showreel Submission Deadline — Batch 13",date:"Oct 10, 2026",type:"exams",content:"<p>Batch 13 students must submit final showreels by Oct 20, 2026 for internal review. Submissions via the BLC portal only.</p>"},
+];
+
+function renderNotices(filter, query=''){
+  const grid = document.getElementById('noticesGrid');
+  grid.innerHTML = '';
+  const filtered = notices.filter(n=>{
+    const typeMatch = filter==='all' || n.type===filter;
+    const textMatch = query==='' || n.title.toLowerCase().includes(query.toLowerCase()) || n.content.toLowerCase().includes(query.toLowerCase());
+    return typeMatch && textMatch;
+  });
+  filtered.forEach((n,i)=>{
+    const card = document.createElement('article');
+    card.className = 'glass-card p-5 reveal';
+    card.style.transitionDelay = (i*60)+'ms';
+    card.innerHTML = `
+      <div class="flex justify-between items-start mb-2">
+        <h4 class="text-sm font-bold text-white">${n.title}</h4>
+        <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded ${n.type==='exams'?'bg-red-500/10 text-red-400 border border-red-500/20':n.type==='events'?'bg-blue-500/10 text-blue-400 border border-blue-500/20':'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'}">${n.type.replace('&','&amp;')}</span>
+      </div>
+      <p class="text-xs text-gray-400 mb-3">${n.date}</p>
+      <button class="w-full py-2.5 rounded-lg border border-white/10 text-left text-sm text-gray-300 hover:bg-white/5 hover:text-white transition text-start" onclick="openNoticeModal('${n.title.replace(/'/g,"\\'")}','${n.date}','${n.type}','${encodeURIComponent(n.content)}')">
+        Read details →
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+
+function filterNotices(btn, filter){
+  const pills = document.querySelectorAll('#noticeFilters .filter-pill');
+  pills.forEach(p=>{
+    const txt = p.textContent.trim().toLowerCase();
+    const isMatch = (filter==='all' && txt==='all') ||
+                    (filter==='exams' && txt==='exams &amp; defense') ||
+                    (filter==='events' && txt==='events &amp; hackathons') ||
+                    (filter==='admissions' && txt==='admissions');
+    p.classList.toggle('active', isMatch);
+  });
+  renderNotices(filter, document.getElementById('noticeSearch').value);
+}
+
+document.getElementById('noticeSearch').addEventListener('input',(e)=>{
+  const btn = document.querySelector('#noticeFilters .filter-pill.active');
+  renderNotices(btn.getAttribute('onclick').match(/'([^']+)'/)[1], e.target.value);
+});
+
+function openNoticeModal(title, date, type, content){
+  document.getElementById('noticeTitle').textContent = title;
+  document.getElementById('noticeDate').textContent = date + '  •  ' + type.replace('&','&amp;');
+  document.getElementById('noticeContent').innerHTML = decodeURIComponent(content);
+  document.getElementById('noticeModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeNoticeModal(){
+  document.getElementById('noticeModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('noticeModal').addEventListener('click',(e)=>{
+  if(e.target === e.currentTarget) closeNoticeModal();
+});
+
+// Waiver calculator
+const TUITION = 795500;
+function calcWaiver(){
+  const s = parseFloat(document.getElementById('sscGpa').value);
+  const h = parseFloat(document.getElementById('hscGpa').value);
+  let pct = 0;
+  if(s===5 && h===5) pct = 100;
+  else if(s>=4.8 && h>=4.8) pct = 75;
+  else if(s>=4.5 && h>=4.5) pct = 50;
+  else if(s>=4.0 && h>=4.0) pct = 30;
+  else if(s>=3.5 && h>=3.5) pct = 15;
+  else pct = 10;
+  const waived = Math.round(TUITION * pct/100);
+  const net = TUITION - waived;
+  document.getElementById('waiverPct').textContent = pct + '%';
+  document.getElementById('waiverBar').style.width = pct + '%';
+  document.getElementById('waivedAmt').textContent = 'BDT ' + waived.toLocaleString();
+  document.getElementById('netAmt').textContent = 'BDT ' + net.toLocaleString();
+}
+document.getElementById('sscGpa').addEventListener('change', calcWaiver);
+document.getElementById('hscGpa').addEventListener('change', calcWaiver);
+calcWaiver();
+
+// Apply modal
+function openApplyModal(){
+  document.getElementById('applyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeApplyModal(){
+  document.getElementById('applyModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('applyModal').addEventListener('click',(e)=>{
+  if(e.target === e.currentTarget) closeApplyModal();
+});
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Initial renders
+renderFaculty('all');
+renderNotices('all');
+</script>
+
+</body>
+</html>
